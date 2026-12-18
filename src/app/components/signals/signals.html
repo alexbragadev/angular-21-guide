@@ -1,4 +1,4 @@
-@if (!redirecionar) {
+@if (!redirecionar()) {
 <p-breadcrumb class="max-w-full" [model]="items" />
 <div class="home-container">
   <div class="home-buttons">
@@ -51,5 +51,5 @@
   </div>
 </div>
 } @else {
-  <app-signals-children [text]="text"></app-signals-children>
+  <app-signals-children [text]="text" [(redirecionar)]="redirecionar"></app-signals-children>
 }

@@ -1,7 +1,11 @@
 
 <p-breadcrumb class="max-w-full" [model]="items" />
+<div style="display: flex; flex-direction: row; justify-content: start;">
+<p-button icon="pi pi-arrow-left" label="Back" severity="danger" (onClick)="back()"/>
 <p-message class="message" severity="error">
   {{
   text()
 }}
 </p-message>
+</div>
+

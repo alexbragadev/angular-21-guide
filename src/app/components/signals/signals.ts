@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, input, OnInit } from '@angular/core';
+import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { CounterStateService } from '../../services/counter-state';
 import { ButtonModule } from 'primeng/button';
@@ -30,7 +30,7 @@ export class SignalsComponent implements OnInit {
   router = inject(Router);
   ActivatedRoute = inject(ActivatedRoute);
   text: string = '';
-  redirecionar: boolean = false;
+  redirecionar = signal(false);
 
   count = this.state.count;
   name = '';
@@ -56,8 +56,7 @@ export class SignalsComponent implements OnInit {
   }
 
   nextPage() {
-    this.redirecionar = true;
-    // this.state.setText(this.text);
-    // this.router.navigate(['signals-children'], { relativeTo: this.ActivatedRoute });
+    this.redirecionar.set(true);
+    this.router.navigate(['signals-children'], { relativeTo: this.ActivatedRoute });
   }
 }

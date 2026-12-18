@@ -1,3 +1,4 @@
+@import "primeicons/primeicons.css";
 /* Tailwind is available but this Angular setup is using component CSS for layout stability */
 html, body {
   margin: 0;
