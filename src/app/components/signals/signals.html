@@ -1,3 +1,4 @@
+@if (!redirecionar) {
 <p-breadcrumb class="max-w-full" [model]="items" />
 <div class="home-container">
   <div class="home-buttons">
@@ -43,4 +44,12 @@
     <input pInputText type="number" [(ngModel)]="novaNota" />
     <p-button label="Adicionar Nota" severity="info" [raised]="true" (onClick)="adicionar()" />
   </div>
+
+  <div id="input-container">
+    <input pInputText type="text" [(ngModel)]="text" />
+    <p-button label="Enviar para próxima página" severity="warn" [raised]="true" (onClick)="nextPage()" />
+  </div>
 </div>
+} @else {
+  <app-signals-children [text]="text"></app-signals-children>
+}
